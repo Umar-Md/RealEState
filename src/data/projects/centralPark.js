@@ -6,6 +6,7 @@ export const centralParkProject = {
   "category": "Residential Plotted Township",
   "location": "Chilkepalli, Kohir X Roads, NH-65, Telangana",
   "href": "/projects/central-park",
+  "brochure": { "src": "/docs/CentralPark.pdf", "filename": "CentralPark.pdf" },
   "enquiryInterest": "Central Park — Residential Plotted Township",
   "hero": {
     "src": "/images/CentralPark.jpeg",

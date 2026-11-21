@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight, Compass, MapPin } from 'lucide-react';
-import { projectsData } from '@/data/projectsData';
+import { projectsData, projectCategories } from '@/data/projectsData';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { getProjectImageSrc } from '@/lib/project-image';
 
@@ -41,10 +41,17 @@ export default function ProjectsSection() {
         </div>
       </header>
 
+      <nav aria-label="Project categories" className="mx-auto grid max-w-[1280px] gap-5 px-6 pt-10 sm:grid-cols-2 sm:px-8 lg:px-12">
+        {projectCategories.map((category, index) => <Link key={category.id} href={`#${category.id}`} className="group relative isolate flex min-h-64 items-end overflow-hidden rounded-2xl bg-[#102A23] p-7 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A15B]">
+          <Image src={getProjectImageSrc(['/images/CentralPark.png', '/images/architecture/photo-1487958449943-2429e8be8625-1920.webp'][index])} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102A23] via-[#102A23]/50 to-transparent" />
+          <span><span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E7C887]">0{index + 1} / PROJECTS</span><span className="mt-3 flex items-center gap-4 font-display text-3xl">{category.name}<ArrowUpRight size={22} aria-hidden="true" /></span><span className="mt-3 block text-xs leading-6 text-white/80">{category.description}</span></span>
+        </Link>)}
+      </nav>
       <section id="featured-projects" className="scroll-mt-24 py-16 sm:py-24">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-12">
-          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#173D33]/15 pb-8 dark:border-white/15 sm:mb-12 sm:flex-row sm:items-end">
-            <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#765724] dark:text-[#E7C887]">A PLACE TO START</p><h2 className="mt-4 font-display text-3xl tracking-tight sm:text-4xl">Find your perspective.</h2></div>
+          <div id="present" className="scroll-mt-28 mb-8 flex flex-col justify-between gap-4 border-b border-[#173D33]/15 pb-8 dark:border-white/15 sm:mb-12 sm:flex-row sm:items-end">
+            <div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#765724] dark:text-[#E7C887]">PRESENT PROJECTS</p><h2 className="mt-4 font-display text-3xl tracking-tight sm:text-4xl">Present</h2></div>
             <p className="max-w-sm text-sm leading-7 text-[#59645D] dark:text-[#C0CCC4]">A residential address to explore.<br />An industrial region to understand.</p>
           </div>
           <div className="space-y-8">
@@ -52,6 +59,10 @@ export default function ProjectsSection() {
           </div>
           <p className="mt-6 max-w-3xl text-xs leading-6 text-[#59645D] dark:text-[#C0CCC4]">Central Park is a private residential development, independent of NIMZ. The NIMZ overview provides regional information and does not represent industrial allotments or government affiliation.</p>
         </div>
+      </section>
+
+      <section id="future" className="scroll-mt-24 border-t border-[#173D33]/10 py-16 sm:py-24 dark:border-white/10">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-12"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#765724] dark:text-[#E7C887]">FUTURE PROJECTS</p><h2 className="mt-4 font-display text-3xl sm:text-4xl">Future</h2><p className="mt-4 text-sm leading-7 text-[#59645D] dark:text-[#C0CCC4]">Upcoming projects will be shared here when announced.</p></div>
       </section>
 
       <section className="border-t border-[#173D33]/10 bg-[#ECE9DF] py-16 dark:border-white/10 dark:bg-[#12271F] sm:py-24">

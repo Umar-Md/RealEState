@@ -44,8 +44,6 @@ const positions = [
 
     designation: "HR Manager",
 
-    salary: "₹20,000 – ₹25,000",
-
     experience: "As per management requirements",
 
     reporting: "CEO / Managing Director",
@@ -90,8 +88,6 @@ const positions = [
     role: "Digital & Social Media Lead",
 
     designation: "Digital Head & Digital Marketing / Social Media Marketing",
-
-    salary: "₹35,000",
 
     experience: "As per management requirements",
 
@@ -138,8 +134,6 @@ const positions = [
 
     designation: "IT Head",
 
-    salary: "₹30,000 – ₹50,000",
-
     experience: "1–3 Years",
 
     reporting: "CTO / MD",
@@ -184,8 +178,6 @@ const positions = [
     role: "Sales Lead",
 
     designation: "Sales Head",
-
-    salary: "₹30,000 – ₹35,000",
 
     experience: "1–5 Years",
 
@@ -236,8 +228,6 @@ const positions = [
 
     designation: "Marketing Head",
 
-    salary: "₹30,000 – ₹35,000",
-
     experience: "1–5 Years",
 
     reporting: "CMO",
@@ -284,8 +274,6 @@ const positions = [
     role: "Client Support & Relations Lead",
 
     designation: "CRM Manager",
-
-    salary: "₹25,000 – ₹30,000",
 
     experience: "1–5 Years",
 
@@ -334,8 +322,6 @@ const positions = [
 
     designation: "Project Manager",
 
-    salary: "₹25,000 – ₹30,000",
-
     experience: "As per management requirements",
 
     reporting: "CEO / MD, with project coordination across departments",
@@ -381,8 +367,6 @@ const positions = [
     role: "Finance & Accounts",
 
     designation: "Accounts Head",
-
-    salary: "₹20,000 – ₹25,000",
 
     experience: "As per management requirements",
 
@@ -430,8 +414,6 @@ const positions = [
     role: "Management & Leadership",
 
     designation: "Independent Director",
-
-    salary: "₹50,000",
 
     experience: "As per management requirements",
 
@@ -483,8 +465,6 @@ const positions = [
     role: "CMO / Business Strategic Head",
 
     designation: "Chief Marketing Officer",
-
-    salary: "₹50,000",
 
     experience: "As per management requirements",
 
@@ -774,7 +754,7 @@ export default function CareersContent() {
             </h2>
 
             <p className="mt-4 max-w-2xl leading-7 text-gray-500">
-              Explore the detailed job descriptions, proposed compensation,
+              Explore the detailed job descriptions, role requirements,
               reporting relationships and performance indicators for each role.
             </p>
           </div>
@@ -817,10 +797,10 @@ export default function CareersContent() {
                     <div className="mt-3 grid grid-cols-2 divide-x divide-[#163D32]/10 rounded-lg bg-[#F8F6EF] px-2.5 py-2">
                       <div className="min-w-0 pr-2">
                         <p className="text-[9px] font-bold uppercase tracking-wider text-gray-400">
-                          Monthly Salary
+                          Compensation
                         </p>
-                        <p className="mt-0.5 truncate text-xs font-bold text-[#163D32]">
-                          {position.salary}
+                        <p className="mt-0.5 text-xs font-bold leading-5 text-[#163D32]">
+                          Based on skills and role
                         </p>
                       </div>
                       <div className="min-w-0 pl-2">
@@ -1044,27 +1024,24 @@ export default function CareersContent() {
       </section>
 
       {/* FINAL CTA */}
-
-      <section className="bg-[#F8F6EF] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[30px] bg-[#C6A15B] px-7 py-14 sm:px-12 lg:px-20 lg:py-16">
-          <div className="absolute -right-20 -top-28 h-80 w-80 rounded-full border border-[#163D32]/15" />
-
-          <div className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[3px] text-[#163D32]/70">
-                Be Part of Our Journey
-              </p>
-
-              <h2 className="text-3xl font-bold leading-tight text-[#163D32] sm:text-5xl">
-                Let's Build a
-                <br />
-                Greater Tomorrow.
-              </h2>
-
-              <p className="mt-5 max-w-xl leading-7 text-[#163D32]/75">
-                Interested in joining our team? Explore the available positions
-                and connect with our recruitment team.
-              </p>
+      <section className="bg-[#F8F6EF] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div className="relative isolate mx-auto max-w-[1280px] overflow-hidden rounded-3xl bg-[#102A23] text-white shadow-[0_20px_60px_rgba(16,42,35,0.12)]">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/2 bg-gradient-to-l from-[#234C3D]/60 to-transparent" />
+          <div aria-hidden="true" className="absolute left-0 top-10 h-20 w-1 rounded-r-full bg-[#D6B46D]" />
+          <div className="grid gap-10 px-7 py-10 sm:px-10 sm:py-12 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-16 lg:px-14 lg:py-14">
+            <div>
+              <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#D6B46D]"><span aria-hidden="true" className="h-px w-7 bg-[#D6B46D]/70" />YOUR NEXT CHAPTER</p>
+              <h2 className="mt-5 font-display text-4xl leading-[1.12] tracking-tight sm:text-5xl">Build your future.<br /><span className="text-[#E4CA96]">Grow with us.</span></h2>
+              <p className="mt-5 max-w-md text-sm leading-7 text-white/65">Bring your skills and ambition to a team shaping the property journey. Find a role where you can make a difference.</p>
+            </div>
+            <div className="border-t border-white/15 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="font-display text-2xl text-white">Ready for your next move?</p>
+              <p className="mt-3 max-w-sm text-sm leading-7 text-white/65">Explore our openings or share your resume with our recruitment team.</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <a href="#opportunities" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#D6B46D] px-5 py-3 text-sm font-semibold text-[#102A23] transition-colors hover:bg-[#E4CA96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6B46D]">Explore roles <ArrowUpRight size={17} aria-hidden="true" /></a>
+                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Career enquiry ? Swayam Sampada Properties')}`} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6B46D]"><Mail size={16} aria-hidden="true" />Send your resume</a>
+              </div>
+              <p className="mt-5 flex items-start gap-2 text-xs leading-6 text-white/50"><CheckCircle2 size={14} aria-hidden="true" className="mt-1 shrink-0 text-[#D6B46D]" />Compensation based on your skills and role.</p>
             </div>
           </div>
         </div>

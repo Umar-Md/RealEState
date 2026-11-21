@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getProjectImageSrc } from '@/lib/project-image';
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, FileText, MapPin } from 'lucide-react';
 import ProjectBadge from './ProjectBadge';
 
 export default function ProjectHero({ project }) {
@@ -43,6 +43,10 @@ export default function ProjectHero({ project }) {
               <Link href="#project-details" className="inline-flex min-h-12 items-center gap-3 rounded-sm bg-ssp-gold px-5 py-3 text-sm font-bold text-ssp-dark transition-colors hover:bg-white">Explore Central Park <ArrowDown size={16} /></Link>
               <Link href="/booking" className="inline-flex min-h-12 items-center gap-3 rounded-sm border border-white/30 px-5 py-3 text-sm font-semibold transition-colors hover:border-ssp-gold hover:text-ssp-gold">Plan a site visit <ArrowUpRight size={16} /></Link>
             </div>
+            {project.brochure && <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-5">
+              <a href={getProjectImageSrc(project.brochure.src)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#E5C98F] underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ssp-gold"><FileText size={17} aria-hidden="true" />View brochure <span className="text-[10px] font-normal uppercase tracking-wider text-white/50">PDF</span><ArrowUpRight size={14} aria-hidden="true" /></a>
+              <a href={getProjectImageSrc(project.brochure.src)} download={project.brochure.filename} className="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-white/75 underline-offset-4 hover:text-[#E5C98F] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ssp-gold"><Download size={15} aria-hidden="true" />Download brochure</a>
+            </div>}
           </div>
           <figure className="min-w-0 lg:-translate-y-8">
             <a href={getProjectImageSrc(heroImage.src)} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-2xl border border-white/20 bg-white/5 p-2 shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ssp-gold sm:p-3" aria-label="View the full Central Park site photograph">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
+import { projectCategories } from "@/data/projectsData";
 import { companyContact } from "@/data/contactData";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -49,10 +50,11 @@ const divisions = [
   },
 ];
 
+const investorLink = { name: "For Investors", href: "/solutions/wealth#for-investors" };
+
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
-  { name: "Projects", href: "/projects" },
   { name: "Insights", href: "/insights" },
   { name: "Careers", href: "/careers" },
 ];
@@ -62,6 +64,9 @@ export default function SiteHeader() {
 
   const [open, setOpen] = useState(false);
   const [divisionsOpen, setDivisionsOpen] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const projectLinks = projectCategories.map((item) => ({ ...item, href: `/projects#${item.id}`, Icon: Building2 }));
+  const projectsActive = pathname.startsWith("/projects");
 
   const phone = process.env.NEXT_PUBLIC_COMPANY_PHONE || companyContact.telephone;
   const email = process.env.NEXT_PUBLIC_COMPANY_EMAIL;
@@ -77,6 +82,7 @@ export default function SiteHeader() {
   const closeMenu = useCallback(() => {
     setOpen(false);
     setDivisionsOpen(false);
+    setProjectsOpen(false);
   }, []);
 
   // ESCAPE AND RESIZE
@@ -273,6 +279,8 @@ export default function SiteHeader() {
                       })}
                     </div>
 
+                    <Link href={investorLink.href} onClick={closeMenu} className="mx-2 mb-2 flex min-h-11 items-center justify-between rounded-xl bg-[#F8F6EF] px-4 py-3 text-[13px] font-semibold text-[#163D32] hover:text-[#A7803E]">For Investors <ArrowUpRight size={15} /></Link>
+
                     <div className="mt-1 flex items-center justify-between rounded-xl bg-[#102A23] px-4 py-3 text-[#F8F6EF]">
                       <p className="text-[11px] font-medium text-white/80">
                         Explore our complete ecosystem of solutions.
@@ -280,6 +288,101 @@ export default function SiteHeader() {
                       <Link
                         href="/solutions"
                         onClick={() => setDivisionsOpen(false)}
+                        className="flex items-center gap-1.5 rounded-lg bg-[#C6A15B] px-3 py-1.5 text-[11px] font-bold text-[#102A23] transition-colors hover:bg-white"
+                      >
+                        Explore All
+                        <ArrowUpRight size={13} />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* PROJECTS MEGAMENU DROPDOWN */}
+              <div
+                className="relative"
+                onMouseEnter={() => setProjectsOpen(true)}
+                onMouseLeave={() => setProjectsOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setProjectsOpen((prev) => !prev)}
+                  aria-expanded={projectsOpen}
+                  className={`group relative flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold tracking-wide transition-colors ${
+                    projectsOpen || projectsActive
+                      ? "text-[#D5B16D]"
+                      : "text-white hover:text-[#D5B16D]"
+                  }`}
+                >
+                  Projects
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${
+                      projectsOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                  <span
+                    className={`absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#A7803E] transition-all duration-300 ${
+                      projectsActive || projectsOpen
+                        ? "opacity-100 scale-x-100"
+                        : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
+                    }`}
+                  />
+                </button>
+
+                {/* DROPDOWN MENU */}
+                <div
+                  className={`absolute left-1/2 top-full z-[120] w-[640px] -translate-x-1/2 pt-4 transition-all duration-200 ${
+                    projectsOpen
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible -translate-y-2 opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden rounded-2xl border border-[#C6A15B]/30 bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
+                    <div className="grid grid-cols-2 gap-2 p-2">
+                      {projectLinks.map((division) => {
+                        const Icon = division.Icon;
+                        const active = isActive(division.href);
+
+                        return (
+                          <Link
+                            key={division.href}
+                            href={division.href}
+                            onClick={() => setProjectsOpen(false)}
+                            className={`group flex items-start gap-3 rounded-xl border border-transparent p-3 transition-all duration-200 hover:border-[#C6A15B]/40 hover:bg-[#F8F6EF] ${
+                              active ? "border-[#C6A15B]/40 bg-[#F8F6EF]" : ""
+                            }`}
+                          >
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#102A23] text-[#D5B16D] transition-colors duration-200 group-hover:bg-[#C6A15B] group-hover:text-[#102A23]">
+                              <Icon size={20} strokeWidth={1.7} />
+                            </div>
+
+                            <div className="flex flex-col justify-between">
+                              <div className="flex items-center justify-between">
+                                <h3 className="text-[13px] font-bold text-[#163D32]">
+                                  {division.name}
+                                </h3>
+                                <ArrowUpRight
+                                  size={13}
+                                  className="text-[#A7803E] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                                />
+                              </div>
+                              <p className="mt-1 text-[11px] leading-relaxed text-[#515852]">
+                                {division.description}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    <div className="mt-1 flex items-center justify-between rounded-xl bg-[#102A23] px-4 py-3 text-[#F8F6EF]">
+                      <p className="text-[11px] font-medium text-white/80">
+                        Explore present projects and future plans.
+                      </p>
+                      <Link
+                        href="/projects"
+                        onClick={() => setProjectsOpen(false)}
                         className="flex items-center gap-1.5 rounded-lg bg-[#C6A15B] px-3 py-1.5 text-[11px] font-bold text-[#102A23] transition-colors hover:bg-white"
                       >
                         Explore All
@@ -408,7 +511,66 @@ export default function SiteHeader() {
                     <ArrowUpRight size={15} />
                   </Link>
 
+                  <Link href={investorLink.href} onClick={closeMenu} className="flex min-h-11 items-center gap-3 border-b border-gray-100 py-4 text-sm text-[#163D32] hover:text-[#A7803E]"><TrendingUp size={17} className="text-[#A7803E]" />For Investors<ArrowUpRight size={14} className="ml-auto text-gray-400" /></Link>
+
                   {divisions.map((item) => {
+                    const Icon = item.Icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeMenu}
+                        className="flex items-center gap-3 border-b border-gray-100 py-4 text-sm text-[#163D32] transition-colors hover:text-[#A7803E]"
+                      >
+                        <Icon size={17} className="text-[#A7803E]" />
+                        {item.name}
+                        <ArrowUpRight
+                          size={14}
+                          className="ml-auto text-gray-400"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="border-b border-[#EAE7DF]">
+              <button
+                type="button"
+                aria-expanded={projectsOpen}
+                onClick={() => setProjectsOpen((value) => !value)}
+                className={`flex w-full items-center justify-between py-5 text-[16px] font-semibold transition-colors ${
+                  projectsActive ? "text-[#A7803E]" : "text-[#163D32]"
+                }`}
+              >
+                <span>Projects</span>
+                <ChevronDown
+                  size={19}
+                  className={`text-[#A7803E] transition-transform duration-300 ${
+                    projectsOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <div
+                className={`grid transition-all duration-300 ${
+                  projectsOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <Link
+                    href="/projects"
+                    onClick={closeMenu}
+                    className="mb-2 flex items-center justify-between bg-[#F8F6EF] px-4 py-3 text-xs font-semibold text-[#163D32]"
+                  >
+                    Explore All Projects
+                    <ArrowUpRight size={15} />
+                  </Link>
+
+                  {projectLinks.map((item) => {
                     const Icon = item.Icon;
                     return (
                       <Link

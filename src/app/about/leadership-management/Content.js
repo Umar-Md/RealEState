@@ -1,6 +1,6 @@
 // src/app/about/leadership-management.js
 import Image from "next/image";
-import { Quote } from "lucide-react";
+import { Plus, Quote } from "lucide-react";
 
 const directorProfiles = [
   {
@@ -33,9 +33,20 @@ const directorProfiles = [
   },
 ];
 
+function ProfileSummary({ name, role }) {
+  return <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#D5B16D] sm:gap-6 sm:px-8 [&::-webkit-details-marker]:hidden">
+    <span className="min-w-0 flex-1"><span className="block font-display text-xl font-semibold leading-snug text-white sm:text-2xl">{name}</span><span className="mt-2 block text-xs leading-6 text-[#D5B16D] sm:text-sm">{role}</span></span>
+    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C6A15B]/40 text-[#D5B16D] transition-colors group-open:bg-[#C6A15B] group-open:text-[#102A23] group-hover:border-[#D5B16D]"><Plus size={18} className="transition-transform duration-300 motion-reduce:transition-none group-open:rotate-45" /></span>
+  </summary>;
+}
+
 export default function LeadershipManagement() {
   return (
-    <div className="mx-auto w-full max-w-[1280px] space-y-10 px-5 sm:px-8 lg:px-12">
+    <div className="mx-auto w-full max-w-[1280px] space-y-4 px-5 sm:px-8 lg:px-12">
+      <div className="mb-8 sm:mb-10"><p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#987A42]">LEADERSHIP & MANAGEMENT</p><h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#163D32] sm:text-4xl">The people behind our purpose.</h2><p className="mt-4 text-sm leading-7 text-[#515852]">Select a leader to explore their profile and perspective.</p></div>
+      <details className="group overflow-hidden rounded-2xl border border-[#C6A15B]/25 bg-[#102A23] shadow-[0_8px_30px_rgba(16,42,35,0.05)] transition-shadow hover:shadow-[0_12px_36px_rgba(16,42,35,0.1)] open:border-[#C6A15B]/60">
+      <ProfileSummary name="Sheelam Veeresh Raj" role="Founder / Chairman - CMD" />
+      <div className="border-t border-white/10">
       <div className="relative overflow-hidden rounded-[36px] bg-[#102A23] shadow-2xl border border-[#C6A15B]/30">
         <div className="hidden lg:block absolute right-[38%] top-0 bottom-0 w-[40px] bg-[#C6A15B]/40 z-0 transform -skew-x-12 origin-top" />
 
@@ -89,8 +100,13 @@ export default function LeadershipManagement() {
           </div>
         </div>
       </div>
+      </div>
+      </details>
       {directorProfiles.map((director) => (
-        <article key={director.id} id={director.id} className="relative isolate overflow-hidden rounded-[36px] border border-[#C6A15B]/20 bg-gradient-to-br from-[#183B30] via-[#102A23] to-[#102A23] shadow-[0_16px_48px_rgba(16,42,35,0.12)]">
+        <details key={director.id} id={director.id} className="group overflow-hidden rounded-2xl border border-[#C6A15B]/25 bg-[#102A23] shadow-[0_8px_30px_rgba(16,42,35,0.05)] transition-shadow hover:shadow-[0_12px_36px_rgba(16,42,35,0.1)] open:border-[#C6A15B]/60">
+        <ProfileSummary name={director.name} role={director.role} />
+        <div className="border-t border-white/10">
+        <article className="relative isolate overflow-hidden rounded-[36px] border border-[#C6A15B]/20 bg-gradient-to-br from-[#183B30] via-[#102A23] to-[#102A23] shadow-[0_16px_48px_rgba(16,42,35,0.12)]">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className={`absolute -top-32 h-96 w-96 rounded-full bg-[#C6A15B]/10 blur-[90px] ${director.id === "rajeswari" ? "-left-32" : "-right-32"}`} />
             <div className="absolute -bottom-48 left-1/3 h-96 w-96 rounded-full bg-[#4E896B]/10 blur-[80px]" />
@@ -130,6 +146,8 @@ export default function LeadershipManagement() {
             </div>
           </div>
         </article>
+        </div>
+        </details>
       ))}
     </div>
   );
