@@ -13,24 +13,6 @@ const directorProfiles = [
       "With a focus on operational excellence, professional leadership, and systematic management, she contributes to the company's long-term vision, sustainable growth, and success in the real estate sector.",
     ],
   },
-  {
-    id: "dinesh",
-    name: "Sheelam Dinesh Raj",
-    role: "Independent Director | IT Lead – Real Estate (USA)",
-    photo: "/images/Dinesh.jpeg",
-    paragraphs: [
-      "As an Independent Director and IT Lead for the USA real estate division, she contributes strategic leadership by integrating technology, digital innovation, and real estate business operations.",
-      "She provides guidance on IT strategy, digital transformation, technology infrastructure, process automation, and technology-driven business development. Her focus is on strengthening operational efficiency, supporting global business opportunities, and driving sustainable growth through innovative technology solutions.",
-    ],
-    responsibilities: [
-      "IT Strategy & Digital Transformation",
-      "Real Estate Technology Solutions",
-      "Technology Infrastructure & Systems",
-      "Digital Operations & Process Automation",
-      "Strategic Governance & Business Innovation",
-      "USA Market Technology Coordination",
-    ],
-  },
 ];
 
 function ProfileSummary({ name, role }) {

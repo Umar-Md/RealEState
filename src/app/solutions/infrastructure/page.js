@@ -42,11 +42,6 @@ export default function Infrastructure() {
               </p>
             </article>
           </div>
-          <div className="mt-10 border border-gray-200 p-6 text-sm text-gray-600">
-            Completed and ongoing project showcases will be published only after
-            client approval and receipt of project names, locations, status and
-            approved images.
-          </div>
         </div>
       </section>
     </>

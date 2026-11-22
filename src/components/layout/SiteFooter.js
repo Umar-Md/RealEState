@@ -74,7 +74,13 @@ export default function SiteFooter() {
       <div className="border-t border-white/15 bg-black/10">
         <div className="mx-auto max-w-[1280px] px-5 py-7 sm:px-8 lg:px-12">
           <div className="flex flex-col gap-4 text-sm text-white/80 md:flex-row md:items-center md:justify-between">
-            <p>&copy; {new Date().getFullYear()} Swayam Sampada Properties Pvt. Ltd. All rights reserved.</p>
+            <div>
+              <p>&copy; {new Date().getFullYear()} Swayam Sampada Properties Pvt. Ltd. All rights reserved.</p>
+              <p className="mt-2 text-xs text-white/75">
+                Website developed by{" "}
+                <a href="https://techcrack.in" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[#E5C78E] underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5C78E]">TechCrack</a>
+              </p>
+            </div>
             <nav aria-label="Legal" className="flex flex-wrap gap-x-6"><Link href="/privacy-policy" className={linkStyle}>Privacy Policy</Link><Link href="/terms" className={linkStyle}>Terms & Conditions</Link></nav>
           </div>
           <p className="mt-5 max-w-4xl border-t border-white/10 pt-5 text-xs leading-6 text-white/75">Prices, availability and approvals are subject to change. Confirm project approvals, promoter identity, TG-RERA applicability and commercial terms with the relevant authorities and project team before purchase.</p>

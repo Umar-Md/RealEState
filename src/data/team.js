@@ -15,13 +15,6 @@ export const teamMembers = [
     photo: "/images/Sheelam-Rajeshwari.png",
   },
   {
-    id: "dinesh",
-    name: "Sheelam Dinesh Raj",
-    role: "Independent Director | IT Lead – Real Estate (USA)",
-    group: "Board of Director",
-    photo: "/images/Dinesh.jpeg",
-  },
-  {
     id: "ambati-ramprasad",
     name: "Ambati Ram Prasad",
     role: "Managing Director",

@@ -111,7 +111,7 @@ export default function VisionMission() {
       <section className="grid gap-6 lg:grid-cols-2">
 
         {/* VISION */}
-        <article className="group relative flex min-h-[490px] flex-col justify-between overflow-hidden border border-[#163D32]/10 bg-white p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C6A15B]/60 hover:shadow-[0_30px_70px_rgba(22,61,50,0.10)] sm:p-11 lg:p-12">
+        <article id="vision" className="scroll-mt-28 group relative flex min-h-[490px] flex-col justify-between overflow-hidden border border-[#163D32]/10 bg-white p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C6A15B]/60 hover:shadow-[0_30px_70px_rgba(22,61,50,0.10)] sm:p-11 lg:p-12">
 
           <span className="pointer-events-none absolute -right-3 -top-8 font-display text-[190px] font-bold leading-none text-[#163D32]/[0.035] transition-transform duration-700 group-hover:-translate-y-4">
             01
@@ -157,7 +157,7 @@ export default function VisionMission() {
         </article>
 
         {/* MISSION */}
-        <article className="group relative flex min-h-[490px] flex-col justify-between overflow-hidden border border-[#C6A15B]/30 bg-[#163D32] p-8 text-white transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(16,42,35,0.23)] sm:p-11 lg:p-12">
+        <article id="mission" className="scroll-mt-28 group relative flex min-h-[490px] flex-col justify-between overflow-hidden border border-[#C6A15B]/30 bg-[#163D32] p-8 text-white transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(16,42,35,0.23)] sm:p-11 lg:p-12">
 
           <div className="pointer-events-none absolute -bottom-36 -right-24 h-96 w-96 rounded-full border border-[#C6A15B]/15" />
           <div className="pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full border border-[#C6A15B]/15" />

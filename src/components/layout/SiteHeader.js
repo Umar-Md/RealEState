@@ -17,6 +17,10 @@ import {
   House,
   TrendingUp,
   Landmark,
+  Route,
+  Target,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
 
 const divisions = [
@@ -52,6 +56,13 @@ const divisions = [
 
 const investorLink = { name: "For Investors", href: "/solutions/wealth#for-investors" };
 
+const aboutLinks = [
+  { name: "About & Journey", href: "/about#story-journey", description: "Our story and the milestones shaping SSP.", Icon: Route },
+  { name: "Vision & Mission", href: "/about#vision-mission", description: "Our aspirations, purpose and commitment to trusted property solutions.", Icon: Target },
+  { name: "Values", href: "/about#values", description: "Transparency, verification and lasting trust.", Icon: ShieldCheck },
+  { name: "Management & Leadership", href: "/about#leadership-management", description: "Meet the people guiding our growth.", Icon: Users },
+];
+
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
@@ -63,6 +74,7 @@ export default function SiteHeader() {
   const pathname = usePathname();
 
   const [open, setOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [divisionsOpen, setDivisionsOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const projectLinks = projectCategories.map((item) => ({ ...item, href: `/projects#${item.id}`, Icon: Building2 }));
@@ -81,6 +93,7 @@ export default function SiteHeader() {
 
   const closeMenu = useCallback(() => {
     setOpen(false);
+    setAboutOpen(false);
     setDivisionsOpen(false);
     setProjectsOpen(false);
   }, []);
@@ -180,7 +193,7 @@ export default function SiteHeader() {
               aria-label="Main navigation"
               className="flex items-center gap-3 py-1.5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
             >
-              {navLinks.slice(0, 2).map((link) => {
+              {navLinks.slice(0, 1).map((link) => {
                 const active = isActive(link.href);
                 return (
                   <Link
@@ -200,6 +213,56 @@ export default function SiteHeader() {
                   </Link>
                 );
               })}
+
+              <div
+                className="relative"
+                onMouseEnter={() => setAboutOpen(true)}
+                onMouseLeave={() => setAboutOpen(false)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setAboutOpen(false);
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={aboutOpen}
+                  aria-controls="desktop-about-navigation"
+                  onClick={() => setAboutOpen((value) => !value)}
+                  className={`${desktopLinkClass(isActive("/about") || aboutOpen)} flex items-center gap-1.5`}
+                >
+                  About Us
+                  <ChevronDown size={14} className={`transition-transform duration-200 ${aboutOpen ? "rotate-180" : ""}`} />
+                  <span className={`absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#A7803E] transition-all duration-300 ${isActive("/about") || aboutOpen ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"}`} />
+                </button>
+                <div id="desktop-about-navigation" hidden={!aboutOpen} className="absolute left-1/2 top-full z-[120] w-[640px] -translate-x-1/2 pt-4">
+                  <div className="overflow-hidden rounded-2xl border border-[#C6A15B]/30 bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
+                    <div className="grid grid-cols-2 gap-2 p-2">
+                      {aboutLinks.map((link) => {
+                        const Icon = link.Icon;
+                        return (
+                          <Link key={link.href} href={link.href} onClick={closeMenu} className="group flex items-start gap-3 rounded-xl border border-transparent p-3 transition-all duration-200 hover:border-[#C6A15B]/40 hover:bg-[#F8F6EF] focus-visible:bg-[#F8F6EF]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#102A23] text-[#D5B16D] transition-colors duration-200 group-hover:bg-[#C6A15B] group-hover:text-[#102A23]">
+                              <Icon size={20} strokeWidth={1.7} />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <h3 className="text-[13px] font-bold text-[#163D32]">{link.name}</h3>
+                                <ArrowUpRight size={13} className="shrink-0 text-[#A7803E] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                              </div>
+                              <p className="mt-1 text-[11px] leading-relaxed text-[#515852]">{link.description}</p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-1 flex items-center justify-between rounded-xl bg-[#102A23] px-4 py-3 text-[#F8F6EF]">
+                      <p className="text-[11px] font-medium text-white/80">Discover the people and purpose behind SSP.</p>
+                      <Link href="/about" onClick={closeMenu} className="flex items-center gap-1.5 rounded-lg bg-[#C6A15B] px-3 py-1.5 text-[11px] font-bold text-[#102A23] transition-colors hover:bg-white">
+                        Explore About Us<ArrowUpRight size={13} />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               {/* OUR DIVISIONS MEGAMENU DROPDOWN */}
               <div
@@ -459,7 +522,7 @@ export default function SiteHeader() {
           </div>
 
           <nav aria-label="Mobile navigation" className="flex flex-col">
-            {navLinks.slice(0, 2).map((link, index) => (
+            {navLinks.slice(0, 1).map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -475,6 +538,27 @@ export default function SiteHeader() {
                 </span>
               </Link>
             ))}
+
+            <div className="border-b border-[#EAE7DF]">
+              <button type="button" aria-expanded={aboutOpen} aria-controls="mobile-about-navigation" onClick={() => setAboutOpen((value) => !value)} className={`flex w-full items-center justify-between py-5 text-[16px] font-semibold ${isActive("/about") ? "text-[#A7803E]" : "text-[#163D32]"}`}>
+                <span>About Us</span>
+                <ChevronDown size={19} className={`text-[#A7803E] transition-transform duration-300 ${aboutOpen ? "rotate-180" : ""}`} />
+              </button>
+              <div id="mobile-about-navigation" hidden={!aboutOpen} className="pb-3">
+                <Link href="/about" onClick={closeMenu} className="mb-2 flex items-center justify-between bg-[#F8F6EF] px-4 py-3 text-xs font-semibold text-[#163D32]">
+                  Explore About Us<ArrowUpRight size={15} />
+                </Link>
+                {aboutLinks.map((link) => {
+                  const Icon = link.Icon;
+                  return (
+                    <Link key={link.href} href={link.href} onClick={closeMenu} className="flex min-h-11 items-center gap-3 border-b border-gray-100 py-4 text-sm text-[#163D32] transition-colors hover:text-[#A7803E]">
+                      <Icon size={17} className="shrink-0 text-[#A7803E]" />
+                      {link.name}<ArrowUpRight size={14} className="ml-auto shrink-0 text-gray-400" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
 
             <div className="border-b border-[#EAE7DF]">
               <button

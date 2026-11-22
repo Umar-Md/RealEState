@@ -2,6 +2,7 @@
 "use client";
 
 import React from "react";
+import { companyContact } from "@/data/contactData";
 import {
   Building2,
   CheckCircle2,
@@ -82,6 +83,8 @@ export default function AboutClient() {
                 <p className="mt-2 text-xs leading-6 text-white/55">
                   Swayam Sampada Properties Pvt. Ltd.
                 </p>
+                <p className="mt-3 text-xs leading-6 text-white/75">{companyContact.address}</p>
+                <p className="mt-2 text-xs leading-6 text-white/75">Working hours: {companyContact.workingHours}</p>
               </div>
             </div>
           </div>

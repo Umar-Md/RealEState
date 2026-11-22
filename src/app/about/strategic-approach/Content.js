@@ -97,7 +97,7 @@ export default function StrategicApproach() {
           </div>
 
           {/* CORE VALUES */}
-          <div className="mt-20">
+          <div id="values" className="mt-20 scroll-mt-28">
             <div className="mb-9 flex items-end justify-between gap-5">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#A7803E]">

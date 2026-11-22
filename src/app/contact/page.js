@@ -48,16 +48,16 @@ export default function Contact() {
                 <div>
                   <b>Email</b>
                   <p className="text-gray-500 mt-1">
-                    Company email to be confirmed
+                    info@sspwealth.in
                   </p>
                 </div>
               </div>
               <div className="flex gap-4">
-                <MapPin className="text-ssp-green" />
+                <MapPin className="shrink-0 text-ssp-green" />
                 <div>
                   <b>Office address</b>
                   <p className="text-gray-500 mt-1">
-                    Address and map link to be confirmed
+                    {companyContact.address}
                   </p>
                 </div>
               </div>
@@ -65,7 +65,7 @@ export default function Contact() {
                 <Clock className="text-ssp-green" />
                 <div>
                   <b>Working hours</b>
-                  <p className="text-gray-500 mt-1">To be confirmed</p>
+                  <p className="text-gray-500 mt-1">{companyContact.workingHours}</p>
                 </div>
               </div>
             </div>
