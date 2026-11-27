@@ -5,7 +5,7 @@ import { CAL_IS_CONFIGURED } from '../../lib/cal-embed';
 
 export const metadata = {
   title: 'Book a Meeting with Swayam Sampada',
-  description: 'Discuss your property requirements with Satish Reddy at Swayam Sampada.',
+  description: 'Discuss your property requirements with our team at Swayam Sampada.',
   alternates: { canonical: '/booking' },
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/logo.png` },
 };

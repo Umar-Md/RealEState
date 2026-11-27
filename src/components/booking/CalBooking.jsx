@@ -143,7 +143,7 @@ export default function CalBooking() {
       <section aria-labelledby="scheduling-unavailable" className="flex min-h-[360px] flex-col items-center justify-center rounded-3xl border border-ssp-green/10 bg-white px-6 py-12 text-center shadow-sm sm:px-10">
         <CalendarDays size={34} className="text-ssp-gold" aria-hidden="true" />
         <h2 id="scheduling-unavailable" className="mt-6 font-display text-3xl text-ssp-dark">Online scheduling is coming soon</h2>
-        <p className="mt-4 max-w-md text-sm leading-7 text-gray-600">Please contact Swayam Sampada to discuss your requirements with Satish Reddy.</p>
+        <p className="mt-4 max-w-md text-sm leading-7 text-gray-600">Please contact Swayam Sampada to discuss your requirements with our team.</p>
         <Link href="/contact" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-ssp-green px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-ssp-green/90">Contact our team</Link>
       </section>
     );

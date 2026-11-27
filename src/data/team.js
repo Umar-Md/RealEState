@@ -21,11 +21,4 @@ export const teamMembers = [
     group: "Management Team",
     photo: "/images/Ram-Prasad.jpeg",
   },
-  {
-    id: "satish",
-    name: "Satish Reddy - S",
-    role: "CEO",
-    group: "Management Team",
-    photo: "/images/Satish.jpeg",
-  },
 ];

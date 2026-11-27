@@ -29,7 +29,7 @@ export default function Contact() {
             />
             <div className="mt-8 rounded-2xl border border-ssp-green/15 bg-white p-6">
               <h3 className="font-display text-2xl text-ssp-dark">Meet with Swayam Sampada</h3>
-              <p className="mt-3 text-sm leading-7 text-gray-600">Meeting enquiries: Satish Reddy. Explore available dates and times on our booking page.</p>
+              <p className="mt-3 text-sm leading-7 text-gray-600">Meeting enquiries: The SSP team. Explore available dates and times on our booking page.</p>
               <Link href="/booking" className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-ssp-green px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-ssp-green/90">Book a meeting</Link>
             </div>
             <div className="space-y-6 mt-10 text-sm">
