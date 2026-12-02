@@ -14,11 +14,4 @@ export const teamMembers = [
     initials: "SR",
     photo: "/images/Sheelam-Rajeshwari.png",
   },
-  {
-    id: "ambati-ramprasad",
-    name: "Ambati Ram Prasad",
-    role: "Managing Director",
-    group: "Management Team",
-    photo: "/images/Ram-Prasad.jpeg",
-  },
 ];
