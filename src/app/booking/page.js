@@ -14,6 +14,9 @@ export default function BookingPage() {
   return (
     <section className="min-w-0 bg-ssp-cream px-3 pb-16 pt-28 sm:px-6 sm:pb-24 xl:pt-36">
       <div className="mx-auto max-w-[1280px]">
+        <figure className="mb-8 overflow-hidden rounded-3xl border border-ssp-gold/30 bg-[#102A23] shadow-[0_18px_50px_rgba(16,42,35,0.12)]">
+          <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/central-park-site-registration.png`} alt="Central Park site visit invitation" width={1600} height={900} priority sizes="(min-width: 1280px) 1280px, 100vw" className="h-auto w-full" />
+        </figure>
         <header className="mx-auto mb-10 max-w-2xl px-3 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ssp-green">SWAYAM SAMPADA</p>
           <h1 className="mt-4 font-display text-4xl leading-tight tracking-tight text-ssp-dark sm:text-5xl">Let’s talk about your next step.</h1>

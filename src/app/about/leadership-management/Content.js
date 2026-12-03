@@ -26,6 +26,79 @@ export default function LeadershipManagement() {
   return (
     <div className="mx-auto w-full max-w-[1280px] space-y-4 px-5 sm:px-8 lg:px-12">
       <div className="mb-8 sm:mb-10"><p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#987A42]">LEADERSHIP & MANAGEMENT</p><h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#163D32] sm:text-4xl">The people behind our purpose.</h2><p className="mt-4 text-sm leading-7 text-[#515852]">Select a leader to explore their profile and perspective.</p></div>
+      <section aria-label="Corporate board structure" className="overflow-hidden rounded-2xl border border-[#C6A15B]/30 bg-white px-4 py-10 shadow-[0_12px_36px_rgba(16,42,35,0.08)] sm:px-8 sm:py-12">
+        <header className="text-center">
+          <h3 className="font-display text-2xl font-bold text-[#163D32] sm:text-4xl">Swayam Sampada Properties Pvt Ltd</h3>
+          <p className="mx-auto mt-4 w-fit rounded-full bg-[#D5B16D] px-5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#163D32] sm:text-sm">Corporate Board Structure</p>
+          <p className="mt-3 text-xs text-[#87918B] sm:text-sm">Leadership, governance and functional departments</p>
+        </header>
+
+        <div className="mx-auto mt-8 max-w-4xl">
+          <article className="grid items-center overflow-hidden rounded-[22px] border-2 border-[#C6A15B] bg-[#163D32] px-5 py-6 text-center sm:grid-cols-[180px_1fr] sm:px-8 sm:text-left">
+            <div className="relative mx-auto aspect-square w-36 overflow-hidden rounded-full border-4 border-[#D5B16D] bg-[#214639] sm:mx-0 sm:w-40">
+              <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/veeresh.jpeg`} alt="Sheelam Veeresh Raj" fill sizes="160px" className="object-cover object-top" />
+            </div>
+            <div className="mt-5 sm:mt-0 sm:pl-8">
+              <p className="mx-auto w-fit rounded-full bg-[#D5B16D] px-4 py-2 text-xs font-bold uppercase text-[#163D32] sm:mx-0">Board of Directors</p>
+              <h4 className="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">Founder &amp; CEO</h4>
+              <p className="mt-2 text-sm font-semibold text-[#F1D999] sm:text-lg">Vision <span className="mx-2 text-[#D5B16D]">•</span> Strategy <span className="mx-2 text-[#D5B16D]">•</span> Leadership</p>
+              <p className="mt-3 text-xs text-white/65 sm:text-sm">Guides the Board and all four SSP companies</p>
+            </div>
+          </article>
+
+          <div className="mx-auto h-10 w-px bg-[#D5B16D]" />
+          <div className="mx-auto h-px w-[48%] bg-[#D5B16D]" />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              ["Managing Director", "Corporate operations"],
+              ["CMO", "Business & growth strategy"],
+            ].map(([title, description]) => (
+              <article key={title} className="relative rounded-2xl border-2 border-[#163D32] px-5 py-5 text-center before:absolute before:-top-4 before:left-1/2 before:h-4 before:w-px before:-translate-x-1/2 before:bg-[#D5B16D]">
+                <h4 className="font-display text-2xl font-bold text-[#163D32] sm:text-3xl">{title}</h4>
+                <p className="mt-2 text-xs text-[#87918B] sm:text-sm">{description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mx-auto h-8 w-px bg-[#D5B16D]" />
+          <div className="mx-auto h-px w-[75%] bg-[#D5B16D]" />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              "HR & Administration",
+              "IT & Technology",
+              "Finance & Accounts",
+              "Research & Projects",
+              "Sales",
+              "Marketing",
+              "Digital Media",
+              "CRM & Partnerships",
+            ].map((department) => (
+              <article key={department} className="relative rounded-xl border-2 border-[#163D32] px-4 py-4 text-center before:absolute before:-top-4 before:left-1/2 before:h-4 before:w-px before:-translate-x-1/2 before:bg-[#D5B16D]">
+                <h5 className="font-display text-lg font-bold text-[#163D32] sm:text-xl">{department}</h5>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10 text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#163D32]">The SSP Group</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["SSP Realty", "Sales & Marketing"],
+              ["SSP Properties", "Residential & Commercial"],
+              ["SSP Wealth", "Investment Advisory"],
+              ["SSP Infra", "Development & Projects"],
+            ].map(([name, description]) => (
+              <article key={name} className="rounded-xl border border-[#D5B16D] bg-[#FFFDF7] px-4 py-4">
+                <h5 className="font-display text-lg font-bold text-[#163D32]">{name}</h5>
+                <p className="mt-1 text-xs text-[#87918B]">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
       <details className="group overflow-hidden rounded-2xl border border-[#C6A15B]/25 bg-[#102A23] shadow-[0_8px_30px_rgba(16,42,35,0.05)] transition-shadow hover:shadow-[0_12px_36px_rgba(16,42,35,0.1)] open:border-[#C6A15B]/60">
       <ProfileSummary name="Sheelam Veeresh Raj" role="Founder / Chairman - CMD" />
       <div className="border-t border-white/10">

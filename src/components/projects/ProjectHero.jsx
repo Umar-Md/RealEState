@@ -22,6 +22,14 @@ export default function ProjectHero({ project }) {
             <Link href="#project-details" className="inline-flex min-h-12 items-center gap-3 bg-[#163D32] px-5 text-sm font-semibold text-white">Explore the region <ArrowDown size={16} /></Link>
             <Link href="/projects/central-park" className="inline-flex min-h-12 items-center gap-3 border border-[#163D32]/40 bg-white/60 px-5 text-sm font-semibold">Discover Central Park <ArrowUpRight size={16} /></Link>
           </div>
+          {(project.documents?.length || project.brochure) && <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#163D32]/20 pt-5">
+            {(project.documents || [project.brochure]).map((document) => (
+              <span key={document.filename} className="inline-flex flex-wrap items-center gap-2">
+                <a href={getProjectImageSrc(document.src)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#163D32] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ssp-gold"><FileText size={17} aria-hidden="true" />{document.label || 'View report'} <span className="text-[10px] font-normal uppercase tracking-wider text-[#163D32]/60">PDF</span><ArrowUpRight size={14} aria-hidden="true" /></a>
+                <a href={getProjectImageSrc(document.src)} download={document.filename} className="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-[#163D32]/75 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ssp-gold"><Download size={15} aria-hidden="true" />Download</a>
+              </span>
+            ))}
+          </div>}
           <div aria-hidden="true" className="mt-16 select-none text-center text-[clamp(6rem,26vw,25rem)] font-semibold leading-[0.85] tracking-[-0.055em] text-white" style={{ fontFamily: 'Arial, Helvetica, sans-serif', maskImage: 'linear-gradient(to bottom, black 35%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 35%, transparent 100%)' }}>NIMZ</div>
         </div>
       </section>

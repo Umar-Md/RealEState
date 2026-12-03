@@ -10,8 +10,8 @@ export default function ConnectivitySection({ project }) {
   "title": "Location and connectivity",
   "type": "connectivity",
   "image": {
-    "src": "/images/cp.png",
-    "alt": "Central Park location map showing Kohir X Roads, NH-65 and surrounding destinations."
+    "src": "/images/04.jpeg",
+    "alt": "Central Park location priority scoring infographics showing connectivity and investment parameters."
   },
   "paragraphs": [
     "Find Central Park at Kohir X Roads on NH-65, along the Hyderabad–Zaheerabad corridor. Explore the location map to get a closer look at the surrounding area."

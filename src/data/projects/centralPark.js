@@ -13,9 +13,9 @@ export const centralParkProject = {
     "alt": "Aerial view of Central Park showing plotted land and internal roads at Kohir X Roads, Telangana."
   },
   "cover": {
-    "src": "/images/CentralPark.png",
-    "alt": "Central Park site at Kohir X Roads, Telangana.",
-    "caption": "Central Park site image"
+    "src": "/images/04.jpeg",
+    "alt": "Central Park location priority scoring infographics.",
+    "caption": "Central Park connectivity infographics"
   },
   "facts": [
     [

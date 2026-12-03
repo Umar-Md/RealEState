@@ -7,6 +7,11 @@ export const nimzZaheerabadProject = {
   "category": "Industrial Development / Manufacturing Corridor",
   "location": "Zaheerabad, Telangana",
   "href": "/projects/nimz-zaheerabad",
+  "documents": [
+    { "src": "/docs/NIMZ-Report.pdf", "filename": "NIMZ-Report.pdf", "label": "View NIMZ report" },
+    { "src": "/docs/EC Copy NIMZ Zaheerabad.pdf", "filename": "EC Copy NIMZ Zaheerabad.pdf", "label": "View EC copy" },
+    { "src": "/docs/DMU-Report.pdf", "filename": "DMU-Report.pdf", "label": "View DMU report" }
+  ],
   "enquiryInterest": "NIMZ Zaheerabad — Industrial Development",
   "cover": {
     "src": "/images/nimz-1.jpeg",
